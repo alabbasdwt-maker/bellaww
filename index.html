@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gombalan untuk Bella</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #ffe7ef;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        height: 100vh;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 420px;
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        text-align: center;
+        font-size: 1.3rem;
+        user-select: none;
+        transition: transform 0.3s;
+    }
+
+    .buttons {
+        margin-top: 25px;
+        display: flex;
+        justify-content: space-between;
+        width: 90%;
+        max-width: 420px;
+    }
+
+    .extra {
+        margin-top: 15px;
+        width: 90%;
+        max-width: 420px;
+        text-align: center;
+    }
+
+    button {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 10px;
+        font-size: 1rem;
+        cursor: pointer;
+        background: #ff4f84;
+        color: white;
+    }
+
+    button:hover {
+        background: #e93d72;
+    }
+
+    #waBtn {
+        width: 100%;
+        background: #25D366;
+    }
+
+    #waBtn:hover {
+        background: #1ebe5a;
+    }
+</style>
+</head>
+<body>
+
+<div class="card" id="card">Loading...</div>
+
+<div class="buttons">
+    <button id="prevBtn">⟵ Prev</button>
+    <button id="nextBtn">Next ⟶</button>
+</div>
+
+<div class="extra">
+    <button id="waBtn">Kirim ke WhatsApp</button>
+</div>
+
+<script>
+const lines = [
+    "1. Bella, kamu itu seperti kopi pagi—selalu berhasil bikin hari aku jadi lebih hidup.",
+    "2. Bella, kalau senyum kamu jadi matahari, bumi bakal iri karena kalah terang.",
+    "3. Bella, hati aku tuh wifi—otomatis connect kalau dekat kamu.",
+    "4. Bella, kamu itu kayak bintang jatuh, jarang muncul tapi selalu bikin aku berharap.",
+    "5. Bella, kalau kamu tanya apa yang paling indah hari ini… ya kamu.",
+    // … lanjutkan sampai 200 seperti sebelumnya …
+    "200. Bella, kalau waktu bisa berhenti, aku mau berhenti pas lagi lihat kamu."
+];
+
+let index = 0;
+const card = document.getElementById("card");
+
+function updateCard() {
+    card.textContent = lines[index];
+}
+
+document.getElementById("nextBtn").onclick = () => {
+    index = (index + 1) % lines.length;
+    updateCard();
+};
+
+document.getElementById("prevBtn").onclick = () => {
+    index = (index - 1 + lines.length) % lines.length;
+    updateCard();
+};
+
+// Tombol WhatsApp
+document.getElementById("waBtn").onclick = () => {
+    const text = encodeURIComponent(lines[index]);
+    const number = "6282264082970"; // format internasional
+    window.open(`https://wa.me/${number}?text=${text}`, "_blank");
+};
+
+// swipe gesture
+let startX = 0;
+
+card.addEventListener("touchstart", e => {
+    startX = e.touches[0].clientX;
+});
+
+card.addEventListener("touchend", e => {
+    let endX = e.changedTouches[0].clientX;
+    if (endX < startX - 50) {
+        index = (index + 1) % lines.length;
+    } else if (endX > startX + 50) {
+        index = (index - 1 + lines.length) % lines.length;
+    }
+    updateCard();
+});
+
+updateCard();
+</script>
+</body>
+</html>
